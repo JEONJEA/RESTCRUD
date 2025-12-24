@@ -7,11 +7,13 @@ import lombok.NoArgsConstructor;
 @Getter
 @NoArgsConstructor
 public class MemberRequestDto {
+    private String studentNumber;
     private String name;
     private String email;
 
     public Member toEntity() {
         return Member.builder()
+                .studentNumber(studentNumber)
                 .name(name)
                 .email(email)
                 .build();
