@@ -4,7 +4,6 @@ import jakarta.persistence.*;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
-import lombok.Setter;
 
 @Entity
 @Getter
@@ -16,6 +15,9 @@ public class Member {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long mid;
 
+    @Column(unique = true)
+    private String studentNumber;
+
     @Column
     private String name;
 
@@ -23,7 +25,14 @@ public class Member {
     private String email;
 
     @Builder // 빌더 패턴 추가 (객체 생성 시 편리)
-    public Member(String name, String email) {
+    public Member(String studentNumber,String name, String email) {
+        this.studentNumber = studentNumber;
+        this.name = name;
+        this.email = email;
+    }
+
+    public void update(String studentNumber, String name, String email) {
+        this.studentNumber = studentNumber;
         this.name = name;
         this.email = email;
     }
