@@ -2,6 +2,7 @@ package com.example.RESTCRUD.controller;
 
 import com.example.RESTCRUD.dto.MemberRequestDto;
 import com.example.RESTCRUD.service.MemberService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
@@ -13,13 +14,13 @@ public class MemberController {
 
     // 회원가입 "/api/members/join"
     @PostMapping("/join")
-    public Long join(@RequestBody MemberRequestDto memberRequestDto) {
+    public Long join(@Valid @RequestBody MemberRequestDto memberRequestDto) {
         return memberService.join(memberRequestDto);
     }
 
     // 회원 정보 수정 "/api/members/{studentNumber}"
     @PutMapping("/{studentNumber}")
-    public String update(@PathVariable String studentNumber, @RequestBody MemberRequestDto memberRequestDto) {
+    public String update(@PathVariable String studentNumber,@Valid @RequestBody MemberRequestDto memberRequestDto) {
         memberService.update(studentNumber, memberRequestDto.getName(), memberRequestDto.getEmail());
 
         return studentNumber + "번 학생 정보가 수정되었습니다.";

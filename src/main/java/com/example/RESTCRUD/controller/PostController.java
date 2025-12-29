@@ -2,6 +2,7 @@ package com.example.RESTCRUD.controller;
 
 import com.example.RESTCRUD.dto.PostRequestDto;
 import com.example.RESTCRUD.service.PostService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
@@ -14,13 +15,13 @@ public class PostController {
 
     // 게시글 작성 "api/post/create"
     @PostMapping("/create")
-    public Long create(@RequestBody PostRequestDto postRequestDto) {
+    public Long create(@Valid @RequestBody PostRequestDto postRequestDto) {
         return postService.create(postRequestDto);
     }
 
     // 게시글 수정 "api/posts/{pid}"
     @PutMapping("/{pid}")
-    public Long update(@PathVariable Long pid, @RequestBody PostRequestDto postRequestDto) {
+    public Long update(@PathVariable Long pid, @Valid @RequestBody PostRequestDto postRequestDto) {
         postService.update(pid, postRequestDto.getTitle(), postRequestDto.getContent());
 
         return pid;
