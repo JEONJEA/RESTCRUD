@@ -17,4 +17,7 @@ public interface MemberRepository extends JpaRepository<Member, Long> {
     Optional<Member> findByEmail(String email);
 
     void deleteByStudentNumber(String studentNumber);
+
+    // 학번으로 회원찾기, findBy보다 빠름(효율적)
+    boolean existsByStudentNumber(String studentNumber);
 }
