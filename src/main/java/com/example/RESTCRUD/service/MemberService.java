@@ -17,8 +17,11 @@ public class MemberService {
     // 회원가입
     @Transactional
     public Long join(MemberRequestDto memberRequestDto) {
-        memberRepository.findByStudentNumber(memberRequestDto.getStudentNumber())
-                .ifPresent(member -> {throw new DuplicateKeyException("이미 회원가입 한 학번입니다."); });
+        if(memberRepository.existsByStudentNumber(memberRequestDto.getStudentNumber())) {
+            throw new DuplicateKeyException("이미 회원가입 된 학번입니다.");
+        }
+        // findBy는 모든 데이터를 읽어와서 객체 생성하므로 비효율적
+        // existsBy는 객체 생성 X, 1번만 처리하면 됨
 
         return memberRepository.save(memberRequestDto.toEntity()).getMid();
     }
