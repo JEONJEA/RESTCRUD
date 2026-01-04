@@ -15,7 +15,7 @@ public class MemberRequestDto {
     @NotBlank
     private String name;
     
-    @Email
+    @Email @NotBlank
     private String email;
 
     public Member toEntity() {
