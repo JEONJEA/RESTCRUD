@@ -1,6 +1,7 @@
 package com.example.RESTCRUD.service;
 
 import com.example.RESTCRUD.domain.Member;
+import com.example.RESTCRUD.dto.MemberJoinDto;
 import com.example.RESTCRUD.dto.MemberRequestDto;
 import com.example.RESTCRUD.repository.MemberRepository;
 import lombok.RequiredArgsConstructor;
@@ -16,14 +17,14 @@ public class MemberService {
 
     // 회원가입
     @Transactional
-    public Long join(MemberRequestDto memberRequestDto) {
-        if(memberRepository.existsByStudentNumber(memberRequestDto.getStudentNumber())) {
+    public Long join(MemberJoinDto memberJoinDto) {
+        if(memberRepository.existsByStudentNumber(memberJoinDto.getStudentNumber())) {
             throw new DuplicateKeyException("이미 회원가입 된 학번입니다.");
         }
         // findBy는 모든 데이터를 읽어와서 객체 생성하므로 비효율적
         // existsBy는 객체 생성 X, 1번만 처리하면 됨
 
-        return memberRepository.save(memberRequestDto.toEntity()).getMid();
+        return memberRepository.save(memberJoinDto.toEntity()).getMid();
     }
 
     // 정보 수정
