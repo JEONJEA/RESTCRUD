@@ -19,10 +19,10 @@ public class MemberJoinDto {
     @NotBlank
     private String password;
 
-    public Member toEntity() {
+    public Member toEntity(String encodedPassword) {
         return Member.builder()
                 .studentNumber(studentNumber)
-                .password(password)
+                .password(encodedPassword)
                 .name(name)
                 .email(email)
                 .build();
