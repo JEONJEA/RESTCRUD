@@ -1,4 +1,4 @@
-package com.example.RESTCRUD.domain;
+package com.example.RESTCRUD.entity;
 
 import jakarta.persistence.*;
 import lombok.Builder;

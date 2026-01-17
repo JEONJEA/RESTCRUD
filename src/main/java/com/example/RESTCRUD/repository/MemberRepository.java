@@ -1,6 +1,6 @@
 package com.example.RESTCRUD.repository;
 
-import com.example.RESTCRUD.domain.Member;
+import com.example.RESTCRUD.entity.Member;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

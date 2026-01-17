@@ -1,6 +1,6 @@
 package com.example.RESTCRUD.dto;
 
-import com.example.RESTCRUD.domain.Member;
+import com.example.RESTCRUD.entity.Member;
 import jakarta.validation.constraints.NotBlank;
 import lombok.Getter;
 

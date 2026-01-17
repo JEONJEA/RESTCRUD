@@ -1,6 +1,5 @@
 package com.example.RESTCRUD.dto;
 
-import com.example.RESTCRUD.domain.Post;
 import jakarta.validation.constraints.NotBlank;
 import lombok.Getter;
 import lombok.NoArgsConstructor;

@@ -1,6 +1,6 @@
 package com.example.RESTCRUD.service;
 
-import com.example.RESTCRUD.domain.Member;
+import com.example.RESTCRUD.entity.Member;
 import com.example.RESTCRUD.dto.MemberJoinDto;
 import com.example.RESTCRUD.dto.MemberLoginDto;
 import com.example.RESTCRUD.jwt.JwtTokenProvider;

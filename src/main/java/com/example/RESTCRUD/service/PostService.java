@@ -1,7 +1,7 @@
 package com.example.RESTCRUD.service;
 
-import com.example.RESTCRUD.domain.Member;
-import com.example.RESTCRUD.domain.Post;
+import com.example.RESTCRUD.entity.Member;
+import com.example.RESTCRUD.entity.Post;
 import com.example.RESTCRUD.dto.PostRequestDto;
 import com.example.RESTCRUD.repository.MemberRepository;
 import com.example.RESTCRUD.repository.PostRepository;
