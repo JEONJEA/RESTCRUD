@@ -6,6 +6,7 @@ import com.example.RESTCRUD.dto.MemberRequestDto;
 import com.example.RESTCRUD.repository.MemberRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DuplicateKeyException;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -14,6 +15,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class MemberService {
 
     private final MemberRepository memberRepository;
+    private final BCryptPasswordEncoder passwordEncoder;
 
     // 회원가입
     @Transactional
@@ -21,10 +23,11 @@ public class MemberService {
         if(memberRepository.existsByStudentNumber(memberJoinDto.getStudentNumber())) {
             throw new DuplicateKeyException("이미 회원가입 된 학번입니다.");
         }
-        // findBy는 모든 데이터를 읽어와서 객체 생성하므로 비효율적
-        // existsBy는 객체 생성 X, 1번만 처리하면 됨
+        // 비밀번호 암호화 수행
+        String encodedPassword = passwordEncoder.encode(memberJoinDto.getPassword());
 
-        return memberRepository.save(memberJoinDto.toEntity()).getMid();
+        // 암호화된 비밀번호를 넘겨서 엔티티 생성
+        return memberRepository.save(memberJoinDto.toEntity(encodedPassword)).getMid();
     }
 
     // 정보 수정
