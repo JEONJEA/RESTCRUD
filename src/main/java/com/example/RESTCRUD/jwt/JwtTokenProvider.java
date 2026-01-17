@@ -29,4 +29,25 @@ public class JwtTokenProvider {
                 .signWith(key, SignatureAlgorithm.HS256)
                 .compact();
     }
+
+    // 토큰에서 학번 추출
+    public String getStudentNumber(String token) {
+        return Jwts.parserBuilder()
+                .setSigningKey(key)
+                .build()
+                .parseClaimsJws(token)
+                .getBody()
+                .getSubject(); // 생성 시 학번을 Subject에 넣었으므로 다시 꺼냅니다.
+    }
+
+    // 토큰의 유효성 + 만료일자 확인
+    public boolean validateToken(String token) {
+        try {
+            Jwts.parserBuilder().setSigningKey(key).build().parseClaimsJws(token);
+            return true;
+        } catch (Exception e) {
+            // 토큰이 위조되었거나, 만료되었을 경우 false 반환
+            return false;
+        }
+    }
 }

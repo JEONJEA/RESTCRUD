@@ -2,13 +2,14 @@ package com.example.RESTCRUD.controller;
 
 import com.example.RESTCRUD.dto.MemberJoinDto;
 import com.example.RESTCRUD.dto.MemberLoginDto;
-import com.example.RESTCRUD.dto.MemberRequestDto;
 import com.example.RESTCRUD.dto.MemberUpdateDto;
 import com.example.RESTCRUD.service.MemberService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
 
+@Slf4j
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/api/members")
@@ -24,7 +25,13 @@ public class MemberController {
     // 로그인 "/api/members/login"
     @PostMapping("/login")
     public String login(@RequestBody MemberLoginDto memberLoginDto) {
-        return memberService.login(memberLoginDto);
+        log.info("로그인 시도 학번 : {}", memberLoginDto.getStudentNumber());
+
+        String token = memberService.login(memberLoginDto);
+
+        log.info("로그인 성공, 토큰 발행 완료");
+
+        return token;
     }
 
     // 회원 정보 수정 "/api/members/{studentNumber}"
