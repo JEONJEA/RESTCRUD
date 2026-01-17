@@ -2,6 +2,8 @@ package com.example.RESTCRUD.service;
 
 import com.example.RESTCRUD.domain.Member;
 import com.example.RESTCRUD.dto.MemberJoinDto;
+import com.example.RESTCRUD.dto.MemberLoginDto;
+import com.example.RESTCRUD.jwt.JwtTokenProvider;
 import com.example.RESTCRUD.repository.MemberRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DuplicateKeyException;
@@ -15,6 +17,7 @@ public class MemberService {
 
     private final MemberRepository memberRepository;
     private final BCryptPasswordEncoder passwordEncoder;
+    private final JwtTokenProvider jwtTokenProvider;
 
     // 회원가입
     @Transactional
@@ -27,6 +30,21 @@ public class MemberService {
 
         // 암호화된 비밀번호를 넘겨서 엔티티 생성
         return memberRepository.save(memberJoinDto.toEntity(encodedPassword)).getMid();
+    }
+
+    @Transactional(readOnly = true)
+    public String login(MemberLoginDto memberLoginDto) {
+        // 1. 학번으로 회원 조회
+        Member member = memberRepository.findByStudentNumber(memberLoginDto.getStudentNumber())
+                .orElseThrow(() -> new IllegalArgumentException("가입되지 않은 학번입니다."));
+
+        // 2. 비밀번호 일치 여부 확인(BCrypt)
+        if(!passwordEncoder.matches(memberLoginDto.getPassword(), member.getPassword())) {
+            throw new IllegalArgumentException("비밀번호가 일치하지 않습니다.");
+        }
+
+        // 3. 인증 성공
+        return jwtTokenProvider.createToken(member.getStudentNumber());
     }
 
     // 정보 수정
