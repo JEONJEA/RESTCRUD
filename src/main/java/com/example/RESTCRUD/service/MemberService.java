@@ -2,7 +2,6 @@ package com.example.RESTCRUD.service;
 
 import com.example.RESTCRUD.domain.Member;
 import com.example.RESTCRUD.dto.MemberJoinDto;
-import com.example.RESTCRUD.dto.MemberRequestDto;
 import com.example.RESTCRUD.repository.MemberRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DuplicateKeyException;
