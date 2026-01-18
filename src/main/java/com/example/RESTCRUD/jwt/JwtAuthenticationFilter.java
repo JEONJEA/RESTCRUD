@@ -29,6 +29,8 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         if(token != null && jwtTokenProvider.validateToken(token)) {
             String studentNumber = jwtTokenProvider.getStudentNumber(token);
 
+
+
             // 시큐리티 전용 인증 객체 생성
             UsernamePasswordAuthenticationToken authentication =
                     new UsernamePasswordAuthenticationToken(studentNumber, null, null);
