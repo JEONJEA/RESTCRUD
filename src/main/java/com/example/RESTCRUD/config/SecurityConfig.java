@@ -27,8 +27,8 @@ public class SecurityConfig {
         http
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
-                        // "api/members/join"은 인증없이 통과 
-                        .requestMatchers("api/members/join").permitAll()
+                        // "api/members/join, login"은 인증없이 통과
+                        .requestMatchers("api/members/join", "api/members/login").permitAll()
                         // 나머지는 인증 필요
                         .anyRequest().authenticated()
                 )

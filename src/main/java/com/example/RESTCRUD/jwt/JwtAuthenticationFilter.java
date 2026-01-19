@@ -6,6 +6,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
@@ -19,7 +20,9 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     private final JwtTokenProvider jwtTokenProvider;
 
     @Override
-    protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
+    protected void doFilterInternal(HttpServletRequest request,
+                                    HttpServletResponse response,
+                                    FilterChain filterChain)
         throws ServletException, IOException {
 
         // 1. 헤더에서 토큰을 추출(Authorization : Bearer 토큰값)
@@ -29,14 +32,10 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         if(token != null && jwtTokenProvider.validateToken(token)) {
             String studentNumber = jwtTokenProvider.getStudentNumber(token);
 
-
-
-            // 시큐리티 전용 인증 객체 생성
-            UsernamePasswordAuthenticationToken authentication =
-                    new UsernamePasswordAuthenticationToken(studentNumber, null, null);
-
-            // 시큐리티 보관함(SecurityContext)에 저장 -> 이제 인증된 사용자가 됨
-            SecurityContextHolder.getContext().setAuthentication(authentication);
+            // 3. 토큰에서 사용자 정보(학번)를 가져옵니다.
+            Authentication auth = jwtTokenProvider.getAuthentication(token);
+            // 4. 스프링 시큐리티의 '인증 바구니'에 이 사람을 담아둡니다.
+            SecurityContextHolder.getContext().setAuthentication(auth);
         }
 
         // 3. 다음 필터로 진행
